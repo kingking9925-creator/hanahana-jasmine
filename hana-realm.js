@@ -472,15 +472,18 @@ const screens = ['gate', 'title', 'classpick', 'create', 'play'];
 function show(id) { screens.forEach(s => $('#' + s).classList.toggle('show', s === id)); if (id === 'play') { resize(); running = true; } else running = false; }
 
 /* ---------- 會員檢查 ---------- */
+// 暫時關閉登入限制：改成 true 就恢復「會員才能玩」
+const REQUIRE_LOGIN = false;
 let gateDone = false;
 function onMember(m) {
   if (gateDone) return;
-  if (m && m.user) { gateDone = true; toTitle(); }
+  if (!REQUIRE_LOGIN || (m && m.user)) { gateDone = true; toTitle(); }
   else { $('#gateMsg').textContent = '《花之境界 Online》是會員專屬遊戲，請先登入會員 ✿'; $('#gateBtns').hidden = false; }
 }
 document.addEventListener('jasmine-member', e => onMember(e.detail));
 if (window.jasmineMember && window.jasmineMember.ready) onMember(window.jasmineMember);
 setTimeout(() => { if (!gateDone && $('#gateBtns').hidden) onMember(null); }, 7000);
+if (!REQUIRE_LOGIN) setTimeout(() => onMember(null), 0);
 document.querySelectorAll('[data-mz-open]').forEach(b => b.addEventListener('click', () => window.jasmineMembers && window.jasmineMembers.open(b.dataset.mzOpen)));
 
 function toTitle() {
