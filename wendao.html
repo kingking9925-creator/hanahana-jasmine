@@ -415,6 +415,9 @@ function render(){
     <div class="row"><button class="primary" data-mz-open="login">登入</button><button class="ghost" data-mz-open="register">註冊會員</button></div>
     <a class="back" href="play.html">← 回到花花遊戲區</a></div>`;
     app.querySelectorAll('[data-mz-open]').forEach(b=>b.onclick=()=>window.jasmineMembers&&window.jasmineMembers.open(b.dataset.mzOpen));}
+  // 暫時關閉登入限制：改成 true 就恢復「會員才能玩」
+  const REQUIRE_LOGIN=false;
+  if(!REQUIRE_LOGIN){opened=true;load();render();return;}
   function apply(m){if(m&&m.user){if(!opened){opened=true;load();render()}}else{opened=false;locked()}}
   if(window.jasmineMember&&window.jasmineMember.ready)apply(window.jasmineMember);
   document.addEventListener('jasmine-member',e=>apply(e.detail));
