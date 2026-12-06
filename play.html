@@ -628,7 +628,9 @@ document.querySelectorAll('.fab-copy').forEach(function(b){var tip=b.querySelect
 <script>
 (function(){var root=document.querySelector('.mz-gate');if(!root)return;
 function set(s){root.classList.remove('mz-state-loading','mz-state-locked','mz-state-open');root.classList.add('mz-state-'+s);}
-function apply(m){set(m&&m.user?'open':'locked');}
+var REQUIRE_LOGIN=false;/* 暫時關閉登入限制：改成 true 就恢復 */
+function apply(m){set(!REQUIRE_LOGIN||(m&&m.user)?'open':'locked');}
+if(!REQUIRE_LOGIN)set('open');
 if(window.jasmineMember&&window.jasmineMember.ready)apply(window.jasmineMember);
 document.addEventListener('jasmine-member',function(e){apply(e.detail)});
 setTimeout(function(){if(root.classList.contains('mz-state-loading'))set('locked')},6000);
